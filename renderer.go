@@ -140,7 +140,19 @@ func (r *Renderer) handleVolumeButtonPress(x, y int32) bool {
 		return false // not within the volume button area
 	}
 
-	return false
+	frequencies := make([]Frequency, VIRTUAL_SIDE_LENGTH*VIRTUAL_SIDE_LENGTH)
+	for _, row := range r.board.Cells {
+		for _, cell := range row {
+			frequencies = append(frequencies, cell.Color.FrequencyHz())
+		}
+	}
+
+	ap := AudioPlayer{
+		frequencies: frequencies,
+	}
+	ap.Play()
+	select {}
+
 }
 
 func NewRenderer() *Renderer {

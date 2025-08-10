@@ -54,10 +54,8 @@ func (c Color) FrequencyHz() Frequency {
 		return 698
 	case ColorPurple:
 		return 784
-	case ColorBlack:
-		return 880
 	default:
-		return 0
+		return 880
 	}
 }
 
